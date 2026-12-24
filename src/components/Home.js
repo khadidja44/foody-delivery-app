@@ -1,28 +1,123 @@
-import React from "react";
+import React, { Fragment, useState } from "react";
 import Header from './Header';
-import { Fragment } from 'react';
+import OrderModal from './OrderModal';
+import InfoModal from './InfoModal';
 import './Home.css' ;
 import prideimg from './../assets/prideimg.png'
 import ingredientsimg from './../assets/ingredientsimg.png'
+import heroImg from './../assets/3.jpg'
 import Data from "../data";
 import Carousel from 'react-bootstrap/Carousel';
+import Accordion from 'react-bootstrap/Accordion';
 import item1 from './../assets/item1.jpg'
 import item2 from './../assets/item2.jpg'
 import item3 from './../assets/item3.jpg'
 
+const faqItems = [
+    {
+        question: "Is Foody bread really baked fresh each day?",
+        answer: "Yes! All our breads and pastries are baked fresh every morning on site. We never use day-old bread or frozen dough. Our bakers arrive before dawn to ensure you get the freshest loaves possible, made with organic flour and natural starters.",
+    },
+    {
+        question: "How long does delivery usually take?",
+        answer: "Most orders arrive within 25 to 40 minutes depending on your location and peak hours. Once your order is confirmed, our kitchen starts preparing it immediately so it reaches your door hot and fresh.",
+    },
+    {
+        question: "What payment methods do you accept?",
+        answer: "You can pay by cash on delivery, credit or debit card, and contactless mobile payments. All online payments are securely processed with no hidden fees.",
+    },
+    {
+        question: "Do you offer vegan, vegetarian, or allergen-friendly options?",
+        answer: "Yes! Many of our dishes and breads are plant-based and clearly labeled. Please mention any food allergies or dietary restrictions in the Delivery Instructions field when placing your order.",
+    },
+    {
+        question: "Can I modify or cancel my order after confirming it?",
+        answer: "You can modify or cancel your order within 5 minutes of confirmation by calling our support line directly. Once preparation has started, cancellations may no longer be possible.",
+    },
+    {
+        question: "When are you opening a shop near me?",
+        answer: "We're expanding quickly! Currently we have locations in downtown and the westside, with two more shops opening in the coming months. Follow us on social media for announcements about new locations and grand opening specials.",
+    },
+];
+
+const learnMoreArticles = {
+    story: {
+        title: "Our Story & Culinary Philosophy",
+        subtitle: "Authentic flavors crafted with passion and creativity.",
+        image: heroImg,
+        paragraphs: [
+            "At Foody, every dish starts with a simple conviction: great food should be fresh, honest, and memorable. Founded by food lovers who grew tired of rushed, mass-produced meals, our kitchen blends traditional techniques with bold, modern seasoning.",
+            "From our signature sandwiches to our comforting classics, every recipe is tested and refined by our chefs to deliver vibrant textures and balanced flavors straight to your door.",
+        ],
+        highlights: [
+            "Freshly prepared to order — never frozen or reheated",
+            "Balanced recipes designed for both taste and nutrition",
+            "Fast, careful delivery in eco-friendly packaging",
+        ],
+    },
+    pride: {
+        title: "Real Food from the Best Ingredients",
+        subtitle: "Partnering with local farmers and trusted artisans every day.",
+        image: prideimg,
+        paragraphs: [
+            "Quality starts long before an ingredient reaches our cutting board. We source seasonal vegetables, free-range eggs, and responsibly raised proteins from regional farms we know by name.",
+            "By shortening the journey from farm to plate, our produce retains its natural sweetness, crunch, and nutrients — meaning we never have to rely on artificial enhancers or excess salt.",
+        ],
+        highlights: [
+            "100% locally sourced seasonal produce whenever available",
+            "Zero artificial preservatives, colorings, or flavor boosters",
+            "Daily morning deliveries directly from our partner farms",
+        ],
+    },
+    ingredients: {
+        title: "Made From Scratch, With Love & Care",
+        subtitle: "Traditional methods meet everyday freshness.",
+        image: ingredientsimg,
+        paragraphs: [
+            "Every loaf of bread is kneaded, proofed, and baked on site each morning using organic flour and natural sourdough starters. Our sauces, dressings, and spice blends are prepared in small batches right in our kitchen.",
+            "Taking the time to cook from scratch gives every bite a depth of flavor you simply cannot buy in a jar — from crisp crust to aromatic herbs.",
+        ],
+        highlights: [
+            "Farm-fresh vegetables washed and sliced daily",
+            "Artisan bread baked fresh before dawn",
+            "Hand-selected whole spices toasted and ground in-house",
+        ],
+    },
+};
+
 const Home = ()=>{
+    const [showOrderModal, setShowOrderModal] = useState(false);
+    const [selectedItem, setSelectedItem] = useState(null);
+    const [activeArticle, setActiveArticle] = useState(null);
+
+    const handleOpenOrder = (item = null) => {
+        setSelectedItem(item);
+        setShowOrderModal(true);
+    };
+
+    const handleCloseOrder = () => {
+        setShowOrderModal(false);
+    };
+
+    const handleOpenArticle = (key) => {
+        setActiveArticle(learnMoreArticles[key] || null);
+    };
+
+    const handleCloseArticle = () => {
+        setActiveArticle(null);
+    };
     
 const blogsitem = Data.map((item)=>{
     return(
-        <div className="col-md-4" key={item.id}>
+        <div className="col-md-4" key={item.title}>
         <div className="box">
                 <img src={item.img} alt={item.title} />  
                 <h5>{item.title}</h5>
                 <span>{item.time}</span>
                 <h6>{item.price}$</h6>
                 
-        <button>
-        <a href='#'>Order now</a>  
+        <button type="button" onClick={() => handleOpenOrder(item)}>
+            Order now
         </button>        
         </div>
         
@@ -32,7 +127,21 @@ const blogsitem = Data.map((item)=>{
 
     return(
         <Fragment>
-            <Header/>
+            <Header
+                onOrderClick={() => handleOpenOrder(null)}
+                onLearnMoreClick={() => handleOpenArticle("story")}
+            />
+            <OrderModal
+                show={showOrderModal}
+                onHide={handleCloseOrder}
+                selectedItem={selectedItem}
+            />
+            <InfoModal
+                show={Boolean(activeArticle)}
+                onHide={handleCloseArticle}
+                content={activeArticle}
+                onOrderClick={() => handleOpenOrder(null)}
+            />
             <section>
             <div className="numbers">
                 <div className="container">
@@ -69,8 +178,8 @@ const blogsitem = Data.map((item)=>{
                             <p>Every dish we prepare starts with locally sourced, organic produce and high-quality proteins. 
                             Our chefs work daily with farmers and artisans to bring you the freshest flavors, ensuring 
                             that each bite is packed with nutrition and taste. From our kitchen to your table, we never compromise on quality.</p>
-                            <button>
-                              <a href='#'>Learn more</a>  
+                            <button type="button" onClick={() => handleOpenArticle("pride")}>
+                              Learn more
                             </button>
                         </div>
                     </div>
@@ -92,8 +201,8 @@ const blogsitem = Data.map((item)=>{
                                 <li>Hand-selected spices and herbs</li>
                             </ul>
                             
-                            <button>
-                              <a href='#'>Learn more</a>  
+                            <button type="button" onClick={() => handleOpenArticle("ingredients")}>
+                              Learn more
                             </button>
                         </div>
                         <div className="col-md-6">
@@ -114,7 +223,7 @@ const blogsitem = Data.map((item)=>{
                             At Foody, we believe everyone deserves access to delicious, nourishing meals prepared with passion and integrity. 
                             Join us in celebrating the simple pleasure of eating well.</p>
                         </div>
-                        <a href='#'>Watch Our Story</a>  
+                        <a href='#story'>Watch Our Story</a>  
             
                  </div>        
              </div>  
@@ -184,53 +293,47 @@ const blogsitem = Data.map((item)=>{
                         </div>
             </div> 
             </section>
-            <section>
-            <div  className="faq">
-            <div className="row">
-                        <div className="col-md-12 col-lg-12">
+            <section id="faq" className="faq">
+                <div className="container">
+                    <div className="row">
+                        <div className="col-md-12">
                             <h2>Frequently Asked Questions</h2>
+                            <p className="faq-subtitle">
+                                Everything you need to know about our ingredients, delivery times, and orders.
+                            </p>
                         </div>
-            </div>  
-            <div className="row">
-                        <div className="col-md-6 col-lg-6">
-                        <h4> 
-                            <span>~</span>
-                            Is Foody bread really baked fresh each day?</h4>
-                            <p>Yes! All our breads and pastries are baked fresh every morning on site. 
-                            We never use day-old bread or frozen dough. Our bakers arrive before dawn to 
-                            ensure you get the freshest loaves possible, made with organic flour and natural starters.</p>
-                        </div>
+                    </div>
 
-                        <div className="col-md-6 col-lg-6">
-                        <h4> 
-                            <span>~</span>
-                            Do you bake breads containing animal fats or products?</h4>
-                            <p>We offer both traditional and plant-based options. Many of our breads are vegan-friendly, 
-                            made only with flour, water, salt, and natural leavening. For our non-vegan recipes, we clearly 
-                            label them so you can make informed choices. Feel free to ask our staff for recommendations!</p>
+                    <div className="row justify-content-center">
+                        <div className="col-lg-10">
+                            <Accordion defaultActiveKey="0" className="faq-accordion">
+                                {faqItems.map((item, index) => (
+                                    <Accordion.Item eventKey={String(index)} key={item.question}>
+                                        <Accordion.Header>
+                                            <span className="faq-marker">~</span>
+                                            {item.question}
+                                        </Accordion.Header>
+                                        <Accordion.Body>{item.answer}</Accordion.Body>
+                                    </Accordion.Item>
+                                ))}
+                            </Accordion>
                         </div>
-            </div>  
-            <div className="row">
-                        <div className="col-md-6 col-lg-6">
-                        <h4> 
-                            <span>~</span>
-                            Can I order your products online?</h4>
-                            <p>Absolutely! You can place orders for pickup or delivery directly through our website. 
-                            We also offer catering for events and special occasions. Simply select your items, choose your pickup time, 
-                            and we'll have everything ready for you.</p>
-                        </div>
+                    </div>
 
-                        <div className="col-md-6 col-lg-6">
-                        <h4> 
-                            <span>~</span>
-                            When are you opening a shop near me?</h4>
-                            <p>We're expanding quickly! Currently we have locations in downtown and the westside, 
-                            with two more shops opening in the coming months. Follow us on social media or subscribe 
-                            to our newsletter for announcements about new locations and grand opening specials.</p>
+                    <div className="row justify-content-center">
+                        <div className="col-lg-10">
+                            <div className="faq-cta">
+                                <div>
+                                    <h4>Still have a question?</h4>
+                                    <p>Call us at <a href="tel:0123456789">0123456789</a> or place your order right away.</p>
+                                </div>
+                                <button type="button" onClick={() => handleOpenOrder(null)}>
+                                    Order now
+                                </button>
+                            </div>
                         </div>
-            </div>            
-            </div>
-        
+                    </div>
+                </div>
             </section>
 
 

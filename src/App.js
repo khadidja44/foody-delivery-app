@@ -1,4 +1,3 @@
-import logo from './logo.svg';
 import './App.css';
 import Navs from './components/navs/navs'
 import Home from './components/Home'

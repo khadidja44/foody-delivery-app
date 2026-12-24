@@ -1,9 +1,8 @@
 import React from "react"
-import { Button } from "react-bootstrap";
 import './Header.css';
 
 
-const Header = () => {
+const Header = ({ onOrderClick, onLearnMoreClick }) => {
     return (
         <header>
             <div className="container">
@@ -16,8 +15,8 @@ const Header = () => {
                             Awaken your senses with authentic, bold cuisine. We sublimate every recipe with a touch of creativity to transform your meal into a truly exceptional moment.
                         </p>
 
-                        <button>Order now</button>
-                        <button>
+                        <button type="button" onClick={onOrderClick}>Order now</button>
+                        <button type="button" onClick={onLearnMoreClick}>
                             Learn more
                         </button>
                     </div>

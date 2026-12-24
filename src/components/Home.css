@@ -73,13 +73,15 @@
     background-color: #ab3550;
     border: 3px solid #ab3550;
     box-sizing: border-box;
-
+    color: #fff;
+    text-transform: uppercase;
     font-weight: bold;
     transition: .2s ease;
 
 }
 .pride button:hover ,.ingredients button:hover, .blogs .box button:hover {
     background-color: #fff;
+    color: #a82d49;
 }
 
 .pride button a, .ingredients button a, .blogs .box button a
@@ -250,6 +252,112 @@
     
 }
 
-.faq h4{
+.faq {
+    padding: 70px 0;
+    background-color: #fff;
+}
+
+.faq h2 {
+    color: #43121d;
+    font-family: 'Tajawal', sans-serif;
+    font-weight: bold;
+    font-size: 40px;
+    text-align: center;
+    margin-bottom: 12px;
+}
+
+.faq-subtitle {
+    color: #555;
+    font-size: 16px;
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.faq-accordion .accordion-item {
+    border: 1px solid #f0e4e7;
+    border-radius: 8px !important;
+    margin-bottom: 14px;
+    overflow: hidden;
+}
+
+.faq-accordion .accordion-button {
+    color: #43121d;
+    font-family: 'Tajawal', sans-serif;
+    font-weight: 700;
+    font-size: 18px;
     text-align: left;
+    background-color: #fff;
+    box-shadow: none;
+    padding: 18px 22px;
+}
+
+.faq-accordion .accordion-button:not(.collapsed) {
+    color: #a82d49;
+    background-color: #fdf2f4;
+    box-shadow: none;
+}
+
+.faq-accordion .accordion-button:focus {
+    box-shadow: 0 0 0 0.2rem rgba(168, 45, 73, 0.15);
+    border-color: #a82d49;
+}
+
+.faq-marker {
+    color: #a82d49;
+    font-weight: bold;
+    margin-right: 10px;
+}
+
+.faq-accordion .accordion-body {
+    color: #555;
+    font-size: 16px;
+    line-height: 1.7;
+    text-align: left;
+    padding: 16px 22px 20px;
+}
+
+.faq-cta {
+    margin-top: 32px;
+    padding: 24px 28px;
+    background-color: #fdf2f4;
+    border-radius: 10px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    text-align: left;
+}
+
+.faq-cta h4 {
+    color: #43121d;
+    font-family: 'Tajawal', sans-serif;
+    font-weight: bold;
+    margin-bottom: 4px;
+}
+
+.faq-cta p {
+    color: #555;
+    margin-bottom: 0;
+}
+
+.faq-cta a {
+    color: #a82d49;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.faq-cta button {
+    background-color: #ab3550;
+    border: 2px solid #ab3550;
+    color: #fff;
+    font-weight: bold;
+    text-transform: uppercase;
+    padding: 10px 26px;
+    transition: .2s ease;
+}
+
+.faq-cta button:hover {
+    background-color: #fff;
+    color: #a82d49;
 }
